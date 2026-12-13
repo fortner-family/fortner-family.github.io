@@ -212,3 +212,32 @@ td a,th a,p a,li a{overflow-wrap:anywhere}
   .site-header .wrap{gap:8px}
   .person,.story,.card,.callout,.qa{padding-left:14px;padding-right:14px}
 }
+
+/* ---- Desktop nav on one line (iPad landscape and desktop) ---- */
+/* 1001–1023px: the full nav would wrap to two rows there, so keep the Menu toggle */
+@media(min-width:1001px) and (max-width:1023px){
+  .nav-toggle{display:block}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#2c1f17;padding:8px 12px 14px}
+  nav.open{display:block}
+  nav ul{flex-direction:column}
+}
+@media(min-width:1024px){
+  /* let the header use the screen width instead of the 1080px content column */
+  .site-header .wrap{max-width:1280px}
+  .site-header .wrap{gap:16px}
+  nav ul{flex-wrap:nowrap;gap:0}
+  nav a{padding:8px 9px;font-size:.92rem;white-space:nowrap}
+}
+@media(min-width:1024px) and (max-width:1179px){
+  /* tighter at iPad landscape widths so brand + 10 links fit on one line */
+  .site-header .wrap{padding:0 12px;gap:8px}
+  .brand{font-size:1rem}
+  nav a{padding:8px 6px;font-size:.87rem}
+}
+
+/* ---- Comfortable reading measure on wide screens ---- */
+/* 66ch lands at about 75–80 characters per line in the site's sans-serif font */
+main p,.bio p,.story p,.tl-item p,.qa p,main > .wrap > ul{max-width:66ch}
+/* callouts hold their text directly, so cap the text with padding on wide screens and leave the box full width */
+@media(min-width:861px){.callout{padding-right:max(20px,calc(100% - 66ch - 26px))}}
+.hero p.lead{max-width:min(760px,66ch)}
