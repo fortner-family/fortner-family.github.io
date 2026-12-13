@@ -184,3 +184,31 @@ footer .wrap{display:grid;gap:10px}
 .qa{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
 .qa h3{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 @media print{.site-header,footer,.filters,.tabs{display:none}}
+
+/* ---- Responsive fixes (mobile, small phones) ---- */
+img,svg,video,iframe{max-width:100%}
+iframe{width:100%}
+p,li,dd,dt,figcaption,summary,blockquote,.callout,.sources-list li,.sources-list a{overflow-wrap:anywhere}
+td a,th a,p a,li a{overflow-wrap:anywhere}
+.tbl-wrap,.tree-scroll{-webkit-overflow-scrolling:touch;max-width:100%}
+@media(max-width:1000px){
+  /* comfortable tap targets in the collapsed menu and controls */
+  .nav-toggle{min-height:44px;min-width:64px;padding:8px 14px}
+  nav a{padding:11px 12px;font-size:1rem}
+  .filters button,.tabs button{min-height:40px;padding:7px 16px}
+  .filters input{min-height:40px}
+  details.more summary{padding:6px 0}
+  footer a{display:inline-block;padding:4px 0}
+}
+@media(max-width:600px){
+  /* wide tables scroll sideways inside their box; hint that there is more to see */
+  .tbl-wrap{overflow-x:auto}
+  th,td{padding:8px 10px}
+}
+@media(max-width:360px){
+  /* small phones (320px): keep the brand and Menu button on one line without sideways scrolling */
+  .wrap{padding-left:14px;padding-right:14px}
+  .brand{font-size:1rem;white-space:normal}
+  .site-header .wrap{gap:8px}
+  .person,.story,.card,.callout,.qa{padding-left:14px;padding-right:14px}
+}
